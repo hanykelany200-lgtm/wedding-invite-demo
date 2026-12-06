@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>دعوة زفاف كريم وياسمين</title>
-<meta name="description" content="يتشرفون بدعوتكم لحضور حفل زفاف كريم وياسمين، الجمعة ٢٩ يناير ٢٠٢٧">
+<meta name="description" content="نموذج تجريبي لدعوة زفاف كريم وياسمين، الجمعة ٢٩ يناير ٢٠٢٧">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0f2a22">
 <meta property="og:title" content="دعوة زفاف كريم وياسمين">
 <meta property="og:description" content="الجمعة ٢٩ يناير ٢٠٢٧ · قاعة النخيل، التجمع الخامس">
@@ -72,6 +73,11 @@ p{margin-bottom:12px}
 .guests{display:flex;justify-content:center;align-items:center;gap:16px;margin:20px 0 4px}
 .guests button{width:42px;height:42px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font:700 24px Amiri;cursor:pointer;line-height:1}
 .guests output{min-width:92px;font-size:20px}
+.demo-badge{position:fixed;z-index:20;top:12px;inset-inline-start:12px;padding:3px 11px;border:1px solid rgba(226,200,135,.6);border-radius:2px;background:rgba(10,29,23,.88);color:var(--gold2);font-size:14px;line-height:1.7;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.confirmation{margin:22px auto 0;max-width:320px;padding:16px 14px;border:1px solid rgba(226,200,135,.65);color:var(--ivory);line-height:1.7}
+.confirmation[hidden]{display:none}
+.confirmation strong{display:block;color:var(--gold2);font-size:23px}
+.confirmation span{display:block;font-size:17px;margin-top:4px}
 footer{background:#0a1d17;color:#cfc6ad;text-align:center;padding:44px 24px 36px}
 footer .close{font-family:Ruqaa,serif;font-size:26px;color:var(--gold2);line-height:1.8}
 footer small{display:block;margin-top:26px;font-size:13px;opacity:.5;letter-spacing:.03em}
@@ -85,6 +91,7 @@ footer small{display:block;margin-top:26px;font-size:13px;opacity:.5;letter-spac
 </style>
 </head>
 <body>
+<span class="demo-badge" aria-label="نموذج تجريبي">نموذج تجريبي</span>
 
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="corner" viewBox="0 0 46 46"><path d="M2 44V14C2 7 7 2 14 2h30" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 44V18c0-5 3-8 8-8h26" fill="none" stroke="currentColor" stroke-width=".8" opacity=".7"/><circle cx="14" cy="14" r="3.2" fill="currentColor"/></symbol>
@@ -143,7 +150,8 @@ footer small{display:block;margin-top:26px;font-size:13px;opacity:.5;letter-spac
       <output id="n">٢ أشخاص</output>
       <button type="button" id="minus" aria-label="نقص">−</button>
     </div>
-    <a class="btn fill" id="wa" target="_blank" rel="noopener" href="#">تأكيد الحضور عبر واتساب</a>
+    <button class="btn fill" id="confirm" type="button">تأكيد الحضور</button>
+    <div class="confirmation" id="confirmation" role="status" aria-live="polite" hidden><strong>تم تأكيد حضوركم، شكرًا ليكم</strong><span id="confirmed-count"></span></div>
   </div>
 </section>
 
@@ -163,16 +171,21 @@ function tick(){var d=T-Date.now();
  var s=Math.floor(d/1000),D=Math.floor(s/86400),H=Math.floor(s%86400/3600),M=Math.floor(s%3600/60),S=s%60;
  el.innerHTML=[[D,'يوم'],[H,'ساعة'],[M,'دقيقة'],[S,'ثانية']].map(function(x){return '<div class="box"><b>'+ar(x[0],2)+'</b><span>'+x[1]+'</span></div>'}).join('')}
 tick();setInterval(tick,1000);
-var g=2,n=document.getElementById('n'),wa=document.getElementById('wa');
+var g=2,n=document.getElementById('n');
 function upd(){n.textContent=g===1?'شخص واحد':g===2?'شخصان':ar(g)+(g<=10?' أشخاص':' شخصًا');
- var m='السلام عليكم، يسعدني تأكيد حضوري حفل زفاف كريم وياسمين يوم الجمعة ٢٩ يناير ٢٠٢٧ بقاعة النخيل. عدد الحضور: '+ar(g)+'. ألف مبروك!';
- wa.href='https://wa.me/201221578045?text='+encodeURIComponent(m)}
+}
+document.getElementById('confirm').onclick=function(){
+ document.getElementById('confirmed-count').textContent='عدد الحضور: '+(g===1?'شخص واحد':g===2?'شخصان':ar(g)+(g<=10?' أشخاص':' شخصًا'));
+ document.getElementById('confirmation').hidden=false;
+ document.getElementById('confirm').hidden=true;
+ document.querySelector('.guests').hidden=true;
+};
 document.getElementById('plus').onclick=function(){if(g<10){g++;upd()}};
 document.getElementById('minus').onclick=function(){if(g>1){g--;upd()}};
 upd();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
 document.querySelectorAll('.rv').forEach(function(e,i){if(location.search.indexOf('static')>-1){document.querySelector('.hero').style.minHeight='700px';e.classList.add('in')}else if(!e.closest('.hero')){io.observe(e)}});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=inv-v2').catch(function(){});
 })();
 </script>
 </body>
